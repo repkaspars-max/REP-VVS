@@ -5,7 +5,6 @@ services:
   - type: web
     name: repvvs-web
     runtime: static
-    region: frankfurt
     buildCommand: "echo ok"
     staticPublishPath: ./public
     autoDeployTrigger: commit
