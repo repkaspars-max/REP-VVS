@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "public"
 SITE = "https://www.repvvs.ax"
-CSS_V = "20261203-7"
+CSS_V = "20261203-8"
 SITEMAP_LASTMOD = "2026-12-03"
 
 NAV = [
@@ -104,8 +104,8 @@ def logo(white: bool = False) -> str:
     ext = "png"
     alt = "REP VVS"
     return f"""<picture>
-  <source type="image/webp" srcset="/images/{stem}.webp">
-  <img src="/images/{stem}.{ext}" alt="{alt}" width="800" height="241" decoding="async">
+  <source type="image/webp" srcset="/images/{stem}.webp?v={CSS_V}">
+  <img src="/images/{stem}.{ext}?v={CSS_V}" alt="{alt}" width="800" height="241" decoding="async">
 </picture>"""
 
 
@@ -370,10 +370,10 @@ def layout(
   <meta name="twitter:description" content="{description}">
   <meta name="twitter:image" content="{SITE}/images/og-share.png">
   <meta name="twitter:image:alt" content="REP VVS — auktoriserat VVS-företag på Åland">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v={CSS_V}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v={CSS_V}">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v={CSS_V}">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={CSS_V}">
   <link rel="preload" href="/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css?v={CSS_V}">
 {schema_html}
