@@ -1,32 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://repvvs.ax/</loc>
+    <loc>https://www.repvvs.ax/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://repvvs.ax/tjanster/</loc>
+    <loc>https://www.repvvs.ax/tjanster/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://repvvs.ax/daikin/</loc>
+    <loc>https://www.repvvs.ax/daikin/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://repvvs.ax/kontakt/</loc>
+    <loc>https://www.repvvs.ax/kontakt/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://repvvs.ax/integritetspolicy/</loc>
+    <loc>https://www.repvvs.ax/integritetspolicy/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://repvvs.ax/bildkallor/</loc>
+    <loc>https://www.repvvs.ax/bildkallor/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

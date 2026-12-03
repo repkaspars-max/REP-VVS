@@ -877,3 +877,48 @@ textarea:focus-visible {
     display: none;
   }
 }
+
+
+/* SEO / a11y helpers */
+.breadcrumbs {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  padding: 0.85rem 0 0;
+}
+
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.15rem;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: "/";
+  margin: 0 0.5rem;
+  color: var(--border);
+}
+
+.breadcrumbs a {
+  color: var(--orange-text);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover,
+.breadcrumbs a:focus-visible {
+  text-decoration: underline;
+}
+
+.breadcrumbs [aria-current="page"] {
+  color: var(--text);
+}
+
+.card-tight .h3 {
+  margin-bottom: 0.25rem;
+}
+
+#innehall [id] {
+  scroll-margin-top: 1.25rem;
+}

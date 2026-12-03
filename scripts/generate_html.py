@@ -2,10 +2,13 @@
 """Generate static HTML pages from the approved RepVVS Page copy."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
-ROOT = Path("/workspace/repvvs-hemsida/public")
-SITE = "https://repvvs.ax"
+ROOT = Path(__file__).resolve().parents[1] / "public"
+SITE = "https://www.repvvs.ax"
+CSS_V = "20261203-4"
+SITEMAP_LASTMOD = "2026-12-03"
 
 NAV = [
     ("hem", "/", "Hem"),
@@ -32,7 +35,7 @@ SERVICES = [
     (
         "badrum",
         "Badrum och våtutrymmen",
-        "VVS-arbete och rådgivning vid renovering av badrum och andra våtutrymmen. Ta gärna kontakt redan i planeringsstadiet.",
+        "VVS-arbete och rådgivning vid renovering av badrum och andra våtutrymmen på Åland. Ta gärna kontakt redan i planeringsstadiet.",
     ),
     (
         "nybyggnation",
@@ -193,27 +196,135 @@ def page_hero(eyebrow: str, title: str, intro: str, img: tuple[str, str] | None)
 </section>"""
 
 
-def json_ld() -> str:
-    data = """{
-  "@context": "https://schema.org",
-  "@type": "Plumber",
-  "name": "REP VVS",
-  "url": "https://repvvs.ax/",
-  "telephone": "+35818525060",
-  "email": "info@repvvs.ax",
-  "image": "https://repvvs.ax/images/og-share.png",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Godbyvägen 395",
-    "postalCode": "22150",
-    "addressLocality": "Jomala",
-    "addressCountry": "AX"
-  },
-  "openingHours": "Mo-Fr 09:00-16:30",
-  "areaServed": ["Åland", "Jomala", "Mariehamn"],
-  "description": "Auktoriserat VVS-företag på Åland. Officiell Daikin-återförsäljare på Åland."
-}"""
-    return f'<script type="application/ld+json">\n{data}\n</script>'
+def breadcrumbs(crumbs: list[tuple[str, str]]) -> str:
+    items = []
+    for i, (name, url) in enumerate(crumbs):
+        if i == len(crumbs) - 1:
+            items.append(f'<li><span aria-current="page">{name}</span></li>')
+        else:
+            items.append(f'<li><a href="{url}">{name}</a></li>')
+    return (
+        '<nav class="breadcrumbs" aria-label="Du är här">'
+        f'<div class="inner"><ol>{"".join(items)}</ol></div>'
+        "</nav>"
+    )
+
+
+def abs_url(path: str) -> str:
+    if path.startswith("http"):
+        return path
+    return f"{SITE}{path}"
+
+
+def business_schema() -> dict:
+    services = []
+    for key, name, description in SERVICES:
+        services.append(
+            {
+                "@type": "Service",
+                "name": name,
+                "description": description,
+                "url": f"{SITE}/tjanster/#{key}",
+                "areaServed": {"@id": f"{SITE}/#area-aland"},
+                "provider": {"@id": f"{SITE}/#business"},
+            }
+        )
+    services.append(
+        {
+            "@type": "Service",
+            "name": "Daikin värmepumpar och inomhusluft",
+            "description": "Officiell Daikin-återförsäljare på Åland och auktoriserad montör av produkter från Daikin — för värme, kyla, varmvatten och inomhusluft.",
+            "url": f"{SITE}/daikin/",
+            "areaServed": {"@id": f"{SITE}/#area-aland"},
+            "provider": {"@id": f"{SITE}/#business"},
+        }
+    )
+    return {
+        "@context": "https://schema.org",
+        "@type": ["HVACBusiness", "Plumber"],
+        "@id": f"{SITE}/#business",
+        "name": "REP VVS",
+        "legalName": "REP VVS AB",
+        "url": f"{SITE}/",
+        "logo": f"{SITE}/images/logo.png",
+        "image": f"{SITE}/images/og-share.png",
+        "telephone": "+35818525060",
+        "email": "info@repvvs.ax",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Godbyvägen 395",
+            "postalCode": "22150",
+            "addressLocality": "Jomala",
+            "addressRegion": "Åland",
+            "addressCountry": "AX",
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 60.1479144,
+            "longitude": 19.9500612,
+        },
+        "hasMap": "https://goo.gl/maps/2fwezkHx8L3SXbyY8",
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+            ],
+            "opens": "09:00",
+            "closes": "16:30",
+        },
+        "areaServed": [
+            {
+                "@type": "AdministrativeArea",
+                "@id": f"{SITE}/#area-aland",
+                "name": "Åland",
+            },
+            {"@type": "City", "name": "Jomala"},
+            {"@type": "City", "name": "Mariehamn"},
+        ],
+        "sameAs": ["https://www.facebook.com/REPVVS"],
+        "description": (
+            "Auktoriserat VVS-företag på Åland och officiell Daikin-återförsäljare. "
+            "Installation, service och underhåll inom värme, kyla, ventilation, vatten och avlopp. "
+            "Öppettider mån–fre 09.00–16.30, ring före."
+        ),
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "VVS-tjänster",
+            "itemListElement": [
+                {"@type": "Offer", "itemOffered": service} for service in services
+            ],
+        },
+    }
+
+
+def breadcrumb_schema(crumbs: list[tuple[str, str]]) -> dict:
+    elements = []
+    for i, (name, url) in enumerate(crumbs, start=1):
+        elements.append(
+            {
+                "@type": "ListItem",
+                "position": i,
+                "name": name,
+                "item": abs_url(url),
+            }
+        )
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": elements,
+    }
+
+
+def json_ld_block(*graphs: dict) -> str:
+    parts = []
+    for graph in graphs:
+        payload = json.dumps(graph, ensure_ascii=False, indent=2)
+        parts.append(f'<script type="application/ld+json">\n{payload}\n</script>')
+    return "\n".join(parts)
 
 
 def layout(
@@ -224,8 +335,24 @@ def layout(
     current: str,
     body: str,
     og_title: str | None = None,
+    robots: str | None = None,
+    crumbs: list[tuple[str, str]] | None = None,
+    include_schema: bool = True,
 ) -> str:
     og_title = og_title or title
+    robots_tag = (
+        f'  <meta name="robots" content="{robots}">\n' if robots else ""
+    )
+    canonical_tag = (
+        f'  <link rel="canonical" href="{canonical}">\n' if canonical else ""
+    )
+    crumb_html = breadcrumbs(crumbs) if crumbs else ""
+    schemas: list[dict] = []
+    if include_schema:
+        schemas.append(business_schema())
+        if crumbs:
+            schemas.append(breadcrumb_schema(crumbs))
+    schema_html = ("\n" + json_ld_block(*schemas)) if schemas else ""
     return f"""<!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -233,8 +360,7 @@ def layout(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
-  <link rel="canonical" href="{canonical}">
-  <meta name="theme-color" content="#004F73">
+{robots_tag}{canonical_tag}  <meta name="theme-color" content="#004F73">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="REP VVS">
   <meta property="og:locale" content="sv_FI">
@@ -244,21 +370,24 @@ def layout(
   <meta property="og:image" content="{SITE}/images/og-share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="REP VVS">
+  <meta property="og:image:alt" content="REP VVS — auktoriserat VVS-företag på Åland">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{og_title}">
   <meta name="twitter:description" content="{description}">
   <meta name="twitter:image" content="{SITE}/images/og-share.png">
+  <meta name="twitter:image:alt" content="REP VVS — auktoriserat VVS-företag på Åland">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=20261203-3">
+  <link rel="stylesheet" href="/css/styles.css?v={CSS_V}">
+{schema_html}
 </head>
 <body>
   <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
   {header(current)}
+  {crumb_html}
   <main id="innehall">
     {body}
   </main>
@@ -276,9 +405,11 @@ def service_cards(as_links: bool) -> str:
         <h3>{title}</h3>
         <p class="prose">{text}</p>"""
         if as_links:
-            items.append(f'<a class="card card-link" href="/tjanster/">{inner}</a>')
+            items.append(f'<a class="card card-link" href="/tjanster/#{key}">{inner}</a>')
         else:
-            items.append(f'<div class="card"><div class="mb-7">{icon(key)}</div><h3>{title}</h3><p class="prose">{text}</p></div>')
+            items.append(
+                f'<div class="card" id="{key}"><div class="mb-7">{icon(key)}</div><h3>{title}</h3><p class="prose">{text}</p></div>'
+            )
     return '<div class="card-grid">' + "".join(items) + "</div>"
 
 
@@ -289,7 +420,7 @@ def home() -> str:
         ("Officiell Daikin-återförsäljare på Åland", "Återförsäljare och montör"),
     ]
     trust_html = "".join(
-        f'<div class="card card-tight"><div class="trust-bar"></div><h3>{label}</h3><p class="prose prose-sm">{detail}</p></div>'
+        f'<div class="card card-tight"><div class="trust-bar"></div><p class="h3">{label}</p><p class="prose prose-sm">{detail}</p></div>'
         for label, detail in trust
     )
     gallery = [
@@ -317,7 +448,7 @@ def home() -> str:
       <div class="inner hero-copy">
         <p class="kicker">Officiell Daikin-återförsäljare på Åland</p>
         <h1>Din pålitliga VVS-montör på Åland</h1>
-        <p class="lead">Vi är din erfarna och mångsidiga VVS-montör vid nyinstallationer, service och underhåll. Kontakta oss när du behöver en rörmokare, oavsett om du ska bygga nytt, förnya köket eller renovera badrummet.</p>
+        <p class="lead">Vi är din erfarna och mångsidiga VVS-montör på Åland vid nyinstallationer, service och underhåll. Kontakta oss när du behöver en rörmokare i Mariehamn, Jomala eller på övriga Åland, oavsett om du ska bygga nytt, förnya köket eller renovera badrummet.</p>
         <div class="hero-actions">
           <a class="btn btn-inverted" href="tel:+35818525060">Ring oss</a>
           <a class="btn btn-ghost" href="/kontakt/#offert">Begär offert</a>
@@ -342,7 +473,7 @@ def home() -> str:
 <section class="section bg-subtle">
   <div class="inner">
     <p class="kicker kicker-blue">Våra tjänster</p>
-    <h2>Allt inom VVS — med god service och hög kvalité</h2>
+    <h2>Allt inom VVS på Åland — med god service och hög kvalité</h2>
     <p class="lead mb-2 max-40">REP VVS erbjuder VVS-arbeten med god service och hög kvalité tillsammans med våra utvalda leverantörer och samarbetspartners.</p>
     {service_cards(True)}
   </div>
@@ -369,6 +500,7 @@ def home() -> str:
       <div class="card">
         <h3>Officiell Daikin-återförsäljare på Åland</h3>
         <p class="prose">REP VVS är officiell Daikin-återförsäljare på Åland och auktoriserad montör av produkter från Daikin — för värme, kyla, varmvatten och inomhusluft.</p>
+        <p class="prose mt-7"><a href="/daikin/">Läs mer om Daikin-värmepumpar</a></p>
       </div>
       <div class="card">
         <h3>Små och stora projekt</h3>
@@ -382,7 +514,7 @@ def home() -> str:
   <div class="inner">
     <p class="kicker">Vi svarar på allt</p>
     <h2>Ring oss och boka in ett besök</h2>
-    <p class="lead">Vi hjälper dig att bygga nytt, renovera eller installera.</p>
+    <p class="lead">Vi hjälper dig på Åland att bygga nytt, renovera eller installera.</p>
     <div class="hero-actions">
       <a class="btn btn-inverted" href="tel:+35818525060">Ring oss · +358 18 525 060</a>
       <a class="btn btn-ghost" href="/kontakt/#offert">Begär offert</a>
@@ -396,8 +528,8 @@ def tjanster() -> str:
     return f"""
 {page_hero(
     "Våra tjänster",
-    "VVS-tjänster",
-    "REP VVS erbjuder VVS-arbeten med god service och hög kvalité tillsammans med våra utvalda leverantörer och samarbetspartners.",
+    "VVS-tjänster på Åland",
+    "REP VVS erbjuder VVS-arbeten på Åland med god service och hög kvalité tillsammans med våra utvalda leverantörer och samarbetspartners.",
     ("badrum", "Tvättställ med väggmonterad blandare"),
 )}
 <section class="section bg-base">
@@ -412,6 +544,7 @@ def tjanster() -> str:
     <h2>Allt inom kyl- och VVS-entreprenad</h2>
     <p class="prose max-46">Vi välkomnar alla VVS-uppdrag — från stambyte på tappvattenrör, värmerör och avloppsrör till projektering, montering och injustering av ventilationssystem eller vattenburen golvvärme.</p>
     <p class="prose max-46 mt-1">Vi levererar och monterar även vattenberedare och vattenreningsverk. Dessutom fixar vi anslutningar till värmekällor som fjärrvärme, luftvärmepumpar, värmepannor samt från- och tilluftssystem med värmeåtervinning. Vi hjälper dig gärna att optimera din energiförbrukning med energisparande åtgärder.</p>
+    <p class="prose max-46 mt-1">Som <a href="/daikin/">officiell Daikin-återförsäljare på Åland</a> installerar och servar vi också Daikin-värmepumpar. <a href="/kontakt/#offert">Kontakta oss i Jomala</a> för offert.</p>
   </div>
 </section>
 <section class="section bg-base">
@@ -471,6 +604,7 @@ def daikin() -> str:
       <div class="photo">{picture("daikin-inomhus", "Inomhusdel av luftvärmepump i ett sovrum", sizes="(min-width: 72rem) 540px, 100vw")}</div>
     </div>
     <div class="card-grid">{card_html}</div>
+    <p class="prose max-46 mt-2">Vi utför också övriga <a href="/tjanster/">VVS-tjänster på Åland</a>, från badrumsrenovering till ventilation. Kontakta oss i Jomala för rådgivning och offert.</p>
   </div>
 </section>
 """
@@ -480,7 +614,7 @@ def kontakt() -> str:
     return f"""
 {page_hero(
     "Vi finns på Åland",
-    "Kontakt",
+    "Kontakta oss på Åland",
     "Kontakta oss när du behöver en auktoriserad rörmokare med lång erfarenhet av branschen på Åland. Vi välkomnar allt inom VVS-entreprenad, både små och stora projekt.",
     ("tece1", "Dusch med golvränna i grå klinker"),
 )}
@@ -575,6 +709,25 @@ def integritet() -> str:
 """
 
 
+def bildkallor() -> str:
+    return f"""
+{page_hero(
+    "Webbplatsen",
+    "Bildkällor",
+    "Källa och licens för fotografier på denna webbplats.",
+    None,
+)}
+<section class="section bg-base policy">
+  <div class="inner">
+    <h2>Startsida, bakgrundsbild</h2>
+    <p class="prose">Hero-bilden på startsidan är en beskuren version av fotografiet <cite>A modern heat pump unit is installed outside a house, set on a wooden platform</cite> av <a href="https://commons.wikimedia.org/wiki/User:Shixart1985" rel="noopener noreferrer">Shixart1985</a>, hämtat från <a href="https://commons.wikimedia.org/wiki/File:A_modern_heat_pump_unit_is_installed_outside_a_house,_set_on_a_wooden_platform.jpg" rel="noopener noreferrer">Wikimedia Commons</a>. Licens: <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener noreferrer">CC BY 2.0</a>.</p>
+    <h2>Övriga fotografier</h2>
+    <p class="prose">Övriga fotografier på webbplatsen (galleri, undersidor och porträtt) kommer från REP VVS eget material.</p>
+  </div>
+</section>
+"""
+
+
 def not_found() -> str:
     return f"""
 {page_hero(
@@ -586,6 +739,7 @@ def not_found() -> str:
 <section class="section bg-base">
   <div class="inner">
     <a class="btn btn-primary" href="/">Till startsidan</a>
+    <p class="prose mt-2">Du kan också gå till <a href="/tjanster/">VVS-tjänster</a>, <a href="/daikin/">Daikin</a> eller <a href="/kontakt/">kontakt</a>.</p>
   </div>
 </section>
 """
@@ -593,7 +747,6 @@ def not_found() -> str:
 
 def write(path: Path, html: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    # tidy a bit: collapse excessive blank lines
     cleaned = "\n".join(line.rstrip() for line in html.splitlines())
     while "\n\n\n" in cleaned:
         cleaned = cleaned.replace("\n\n\n", "\n\n")
@@ -601,12 +754,54 @@ def write(path: Path, html: str) -> None:
     print(f"wrote {path} ({path.stat().st_size} bytes)")
 
 
+def write_robots() -> None:
+    text = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "\n"
+        f"Sitemap: {SITE}/sitemap.xml\n"
+    )
+    path = ROOT / "robots.txt"
+    path.write_text(text, encoding="utf-8")
+    print(f"wrote {path}")
+
+
+def write_sitemap() -> None:
+    pages = [
+        ("/", "1.0", "monthly"),
+        ("/tjanster/", "0.8", "monthly"),
+        ("/daikin/", "0.8", "monthly"),
+        ("/kontakt/", "0.8", "monthly"),
+        ("/integritetspolicy/", "0.3", "yearly"),
+        ("/bildkallor/", "0.3", "yearly"),
+    ]
+    urls = []
+    for path, priority, freq in pages:
+        urls.append(
+            "  <url>\n"
+            f"    <loc>{SITE}{path}</loc>\n"
+            f"    <lastmod>{SITEMAP_LASTMOD}</lastmod>\n"
+            f"    <changefreq>{freq}</changefreq>\n"
+            f"    <priority>{priority}</priority>\n"
+            "  </url>"
+        )
+    text = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls)
+        + "\n</urlset>\n"
+    )
+    path = ROOT / "sitemap.xml"
+    path.write_text(text, encoding="utf-8")
+    print(f"wrote {path}")
+
+
 def main() -> None:
     write(
         ROOT / "index.html",
         layout(
-            title="REP VVS — Din pålitliga VVS-montör på Åland",
-            description="Auktoriserat VVS-företag på Åland och officiell Daikin-återförsäljare. Installation, service och underhåll inom värme, kyla, ventilation, vatten och avlopp.",
+            title="VVS-montör på Åland — Mariehamn och Jomala | REP VVS",
+            description="Auktoriserat VVS-företag i Jomala och Mariehamn. Installation, service och underhåll av värmepump och badrum på Åland. Officiell Daikin-återförsäljare.",
             canonical=f"{SITE}/",
             current="hem",
             body=home(),
@@ -615,10 +810,11 @@ def main() -> None:
     write(
         ROOT / "tjanster" / "index.html",
         layout(
-            title="VVS-tjänster — REP VVS",
-            description="REP VVS erbjuder VVS-arbeten med god service och hög kvalité tillsammans med våra utvalda leverantörer och samarbetspartners.",
+            title="VVS-tjänster på Åland — badrum och värme | REP VVS",
+            description="VVS-tjänster på Åland: installation, service och underhåll, badrumsrenovering, värmepumpar, ventilation och nybyggnation. Begär offert från REP VVS i Jomala.",
             canonical=f"{SITE}/tjanster/",
             current="tjanster",
+            crumbs=[("Hem", "/"), ("VVS-tjänster", "/tjanster/")],
             body=tjanster(),
         ),
     )
@@ -629,27 +825,41 @@ def main() -> None:
             description="REP VVS är officiell Daikin-återförsäljare på Åland och auktoriserad montör av produkter från Daikin — för värme, kyla, varmvatten och inomhusluft.",
             canonical=f"{SITE}/daikin/",
             current="daikin",
+            crumbs=[("Hem", "/"), ("Daikin", "/daikin/")],
             body=daikin(),
         ),
     )
     write(
         ROOT / "kontakt" / "index.html",
         layout(
-            title="Kontakt — REP VVS",
-            description="Kontakta oss när du behöver en auktoriserad rörmokare med lång erfarenhet av branschen på Åland. Godbyvägen 395, 22150 Jomala. +358 18 525 060.",
+            title="Kontakta rörmokare i Jomala och på Åland | REP VVS",
+            description="Kontakta REP VVS i Jomala när du behöver en auktoriserad rörmokare på Åland. Godbyvägen 395, 22150 Jomala. Tel. +358 18 525 060. Mån–fre 09.00–16.30, ring före.",
             canonical=f"{SITE}/kontakt/",
             current="kontakt",
+            crumbs=[("Hem", "/"), ("Kontakt", "/kontakt/")],
             body=kontakt(),
         ),
     )
     write(
         ROOT / "integritetspolicy" / "index.html",
         layout(
-            title="Integritetspolicy — REP VVS",
-            description="Webbplatsen använder inte kakor eller spårning. Kontakt sker via e-post eller telefon.",
+            title="Integritetspolicy — REP VVS på Åland",
+            description="Så hanterar REP VVS AB personuppgifter. Webbplatsen använder inte kakor eller spårning. Kontakt via e-post eller telefon.",
             canonical=f"{SITE}/integritetspolicy/",
             current="integritet",
+            crumbs=[("Hem", "/"), ("Integritetspolicy", "/integritetspolicy/")],
             body=integritet(),
+        ),
+    )
+    write(
+        ROOT / "bildkallor" / "index.html",
+        layout(
+            title="Bildkällor — REP VVS",
+            description="Källa och licens för fotografier på webbplatsen.",
+            canonical=f"{SITE}/bildkallor/",
+            current="bildkallor",
+            crumbs=[("Hem", "/"), ("Bildkällor", "/bildkallor/")],
+            body=bildkallor(),
         ),
     )
     write(
@@ -657,11 +867,15 @@ def main() -> None:
         layout(
             title="Sidan finns inte — REP VVS",
             description="Adressen stämmer inte. Gå till startsidan eller kontakta oss.",
-            canonical=f"{SITE}/404.html",
+            canonical="",
             current="hem",
             body=not_found(),
+            robots="noindex",
+            include_schema=False,
         ),
     )
+    write_robots()
+    write_sitemap()
 
 
 if __name__ == "__main__":
