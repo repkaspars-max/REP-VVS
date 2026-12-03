@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "public"
 SITE = "https://www.repvvs.ax"
-CSS_V = "20261203-10"
+CSS_V = "20261203-11"
 SITEMAP_LASTMOD = "2026-12-03"
 
 NAV = [
