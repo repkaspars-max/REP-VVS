@@ -32,8 +32,14 @@
   --white: #ffffff;
   --text: #12333f;
   --text-secondary: #3d5a68;
+  /* Warm orange test palette. Button fill uses dark text so the
+     combination meets WCAG AA (white on these oranges does not). */
+  --orange: #F28C28;
+  --orange-hover: #E8772E;
+  --orange-text: #B44F0A;
+  --orange-on-navy: #F5B16A;
   --bg: #ffffff;
-  --bg-subtle: #f3f7f9;
+  --bg-subtle: #F8F4EF;
   --bg-elevated: #ffffff;
   --border-subtle: #e4eef2;
   --border: #c9d9e0;
@@ -99,7 +105,7 @@ a {
 }
 
 a:hover {
-  color: var(--blue-btn-hover);
+  color: var(--orange-text);
 }
 
 :focus {
@@ -192,13 +198,13 @@ a:hover {
 }
 
 .site-nav a:not(.btn):hover {
-  color: var(--blue);
+  color: var(--orange-text);
 }
 
 .site-nav a[aria-current="page"] {
   font-weight: 600;
   color: var(--text);
-  border-bottom-color: var(--blue);
+  border-bottom-color: var(--orange);
 }
 
 /* Buttons */
@@ -217,30 +223,25 @@ a:hover {
   text-align: center;
 }
 
-.btn:hover {
-  color: var(--white);
-}
-
 .btn-primary {
-  background: var(--blue-btn);
-  color: var(--white);
+  background: var(--orange);
+  color: var(--text);
 }
 
 .btn-primary:hover {
-  background: var(--blue-btn-hover);
-  color: var(--white);
+  background: var(--orange-hover);
+  color: var(--text);
 }
 
 .btn-inverted {
-  background: var(--white);
-  color: var(--navy);
+  background: var(--orange);
+  color: var(--text);
   box-shadow: var(--shadow);
 }
 
 .btn-inverted:hover {
-  background: var(--white);
-  color: var(--navy);
-  filter: brightness(0.97);
+  background: var(--orange-hover);
+  color: var(--text);
 }
 
 .btn-ghost {
@@ -272,12 +273,12 @@ a:hover {
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--light-blue-on-navy);
+  color: var(--orange-on-navy);
   margin: 0 0 0.9rem;
 }
 
 .kicker-blue {
-  color: var(--blue-btn);
+  color: var(--orange-text);
 }
 
 h1,
@@ -385,7 +386,7 @@ h3,
   width: 3rem;
   height: 3rem;
   border-radius: 12px;
-  background: rgba(0, 151, 224, 0.1);
+  background: rgba(242, 140, 40, 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -395,14 +396,14 @@ h3,
 .icon-wrap svg,
 .card svg {
   display: block;
-  stroke: var(--blue);
+  stroke: var(--orange-text);
   fill: none;
 }
 
 .trust-bar {
   width: 2.25rem;
   height: 3px;
-  background: var(--blue);
+  background: var(--orange);
   border-radius: 99px;
   margin-bottom: 0.85rem;
 }
@@ -785,15 +786,15 @@ textarea:focus-visible {
 
 .btn-outline {
   background: var(--white);
-  color: var(--navy);
-  border: 1px solid var(--navy);
+  color: var(--orange-text);
+  border: 1px solid var(--orange-hover);
   padding: 0.68rem 1.2rem;
   font-size: 0.95rem;
 }
 
 .btn-outline:hover {
-  background: var(--bg-subtle);
-  color: var(--navy);
+  background: #FDF6F0;
+  color: var(--orange-text);
 }
 
 /* Policy / 404 */
