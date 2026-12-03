@@ -32,14 +32,8 @@
   --white: #ffffff;
   --text: #12333f;
   --text-secondary: #3d5a68;
-  /* Warm orange test palette. Button fill uses dark text so the
-     combination meets WCAG AA (white on these oranges does not). */
-  --orange: #F28C28;
-  --orange-hover: #E8772E;
-  --orange-text: #B44F0A;
-  --orange-on-navy: #F5B16A;
   --bg: #ffffff;
-  --bg-subtle: #F8F4EF;
+  --bg-subtle: #f3f7f9;
   --bg-elevated: #ffffff;
   --border-subtle: #e4eef2;
   --border: #c9d9e0;
@@ -102,7 +96,7 @@ a {
 }
 
 a:hover {
-  color: var(--orange-text);
+  color: var(--blue-btn-hover);
 }
 
 :focus {
@@ -203,13 +197,13 @@ a:hover {
 }
 
 .site-nav a:not(.btn):hover {
-  color: var(--orange-text);
+  color: var(--blue);
 }
 
 .site-nav a[aria-current="page"] {
   font-weight: 600;
   color: var(--text);
-  border-bottom-color: var(--orange);
+  border-bottom-color: var(--blue);
 }
 
 /* Buttons */
@@ -228,25 +222,30 @@ a:hover {
   text-align: center;
 }
 
+.btn:hover {
+  color: var(--white);
+}
+
 .btn-primary {
-  background: var(--orange);
-  color: var(--text);
+  background: var(--blue-btn);
+  color: var(--white);
 }
 
 .btn-primary:hover {
-  background: var(--orange-hover);
-  color: var(--text);
+  background: var(--blue-btn-hover);
+  color: var(--white);
 }
 
 .btn-inverted {
-  background: var(--orange);
-  color: var(--text);
+  background: var(--white);
+  color: var(--navy);
   box-shadow: var(--shadow);
 }
 
 .btn-inverted:hover {
-  background: var(--orange-hover);
-  color: var(--text);
+  background: var(--white);
+  color: var(--navy);
+  filter: brightness(0.97);
 }
 
 .btn-ghost {
@@ -272,12 +271,12 @@ a:hover {
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--orange-on-navy);
+  color: var(--light-blue-on-navy);
   margin: 0 0 0.9rem;
 }
 
 .kicker-blue {
-  color: var(--orange-text);
+  color: var(--blue-btn);
 }
 
 h1,
@@ -385,7 +384,7 @@ h3,
   width: 3rem;
   height: 3rem;
   border-radius: 12px;
-  background: rgba(242, 140, 40, 0.14);
+  background: rgba(0, 151, 224, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -395,14 +394,14 @@ h3,
 .icon-wrap svg,
 .card svg {
   display: block;
-  stroke: var(--orange-text);
+  stroke: var(--blue);
   fill: none;
 }
 
 .trust-bar {
   width: 2.25rem;
   height: 3px;
-  background: var(--orange);
+  background: var(--blue);
   border-radius: 99px;
   margin-bottom: 0.85rem;
 }
@@ -869,7 +868,7 @@ textarea:focus-visible {
 }
 
 .breadcrumbs a {
-  color: var(--orange-text);
+  color: var(--blue-btn);
   text-decoration: none;
 }
 
