@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "public"
 SITE = "https://www.repvvs.ax"
-CSS_V = "20261203-8"
+CSS_V = "20261203-9"
 SITEMAP_LASTMOD = "2026-12-03"
 
 NAV = [
@@ -83,19 +83,20 @@ def picture(
         attrs += ' loading="lazy"'
     else:
         attrs += ' loading="eager"'
+    q = f"?v={CSS_V}"
     if has_640:
-        avif = f"/images/{stem}-640.avif 640w, /images/{stem}.avif {width}w"
-        webp = f"/images/{stem}-640.webp 640w, /images/{stem}.webp {width}w"
-        jpg = f"/images/{stem}-640.jpg 640w, /images/{stem}.jpg {width}w"
+        avif = f"/images/{stem}-640.avif{q} 640w, /images/{stem}.avif{q} {width}w"
+        webp = f"/images/{stem}-640.webp{q} 640w, /images/{stem}.webp{q} {width}w"
+        jpg = f"/images/{stem}-640.jpg{q} 640w, /images/{stem}.jpg{q} {width}w"
         return f"""<picture>
   <source type="image/avif" srcset="{avif}" sizes="{sizes}">
   <source type="image/webp" srcset="{webp}" sizes="{sizes}">
-  <img src="/images/{stem}.jpg" srcset="{jpg}" sizes="{sizes}" {attrs}>
+  <img src="/images/{stem}.jpg{q}" srcset="{jpg}" sizes="{sizes}" {attrs}>
 </picture>"""
     return f"""<picture>
-  <source type="image/avif" srcset="/images/{stem}.avif">
-  <source type="image/webp" srcset="/images/{stem}.webp">
-  <img src="/images/{stem}.{ext_fallback}" {attrs}>
+  <source type="image/avif" srcset="/images/{stem}.avif{q}">
+  <source type="image/webp" srcset="/images/{stem}.webp{q}">
+  <img src="/images/{stem}.{ext_fallback}{q}" {attrs}>
 </picture>"""
 
 
@@ -437,7 +438,7 @@ def home() -> str:
     return f"""
 <section class="hero">
   <div class="hero-stack">
-    <div class="hero-media">{picture("hero", "Värmepump installerad utomhus på en trall vid ett hus", width=1920, height=1280, lazy=False, priority=True, sizes="100vw")}</div>
+    <div class="hero-media">{picture("hero", "Daikin värmepump med kopparrörsinstallation utförd av REP VVS", width=1920, height=865, lazy=False, priority=True, sizes="100vw")}</div>
     <div class="hero-overlay">
       <div class="inner hero-copy">
         <p class="kicker">Officiell Daikin-återförsäljare på Åland</p>
@@ -708,15 +709,13 @@ def bildkallor() -> str:
 {page_hero(
     "Webbplatsen",
     "Bildkällor",
-    "Källa och licens för fotografier på denna webbplats.",
+    "Fotografierna på webbplatsen kommer från REP VVS eget material.",
     None,
 )}
 <section class="section bg-base policy">
   <div class="inner">
-    <h2>Startsida, bakgrundsbild</h2>
-    <p class="prose">Hero-bilden på startsidan är en beskuren version av fotografiet <cite>A modern heat pump unit is installed outside a house, set on a wooden platform</cite> av <a href="https://commons.wikimedia.org/wiki/User:Shixart1985" rel="noopener noreferrer">Shixart1985</a>, hämtat från <a href="https://commons.wikimedia.org/wiki/File:A_modern_heat_pump_unit_is_installed_outside_a_house,_set_on_a_wooden_platform.jpg" rel="noopener noreferrer">Wikimedia Commons</a>. Licens: <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener noreferrer">CC BY 2.0</a>.</p>
-    <h2>Övriga fotografier</h2>
-    <p class="prose">Övriga fotografier på webbplatsen (galleri, undersidor och porträtt) kommer från REP VVS eget material.</p>
+    <h2>Fotografier</h2>
+    <p class="prose">Fotografierna på webbplatsen — inklusive bakgrundsbilden på startsidan, galleri, undersidor och porträtt — kommer från REP VVS eget material.</p>
   </div>
 </section>
 """
@@ -849,7 +848,7 @@ def main() -> None:
         ROOT / "bildkallor" / "index.html",
         layout(
             title="Bildkällor — REP VVS",
-            description="Källa och licens för fotografier på webbplatsen.",
+            description="Fotografierna på webbplatsen kommer från REP VVS eget material.",
             canonical=f"{SITE}/bildkallor/",
             current="bildkallor",
             crumbs=[("Hem", "/"), ("Bildkällor", "/bildkallor/")],
