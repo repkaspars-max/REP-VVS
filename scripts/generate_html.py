@@ -131,6 +131,7 @@ def footer(current: str) -> str:
         cur = ' aria-current="page"' if key == current else ""
         links.append(f'<a href="{href}"{cur}>{label}</a>')
     policy_cur = ' aria-current="page"' if current == "integritet" else ""
+    credits_cur = ' aria-current="page"' if current == "bildkallor" else ""
     return f"""<footer class="site-footer">
   <div class="inner footer-inner">
     <div class="footer-grid">
@@ -159,7 +160,7 @@ def footer(current: str) -> str:
     </div>
     <div class="footer-meta">
       <span>©2026 REP VVS</span>
-      <span><a href="/integritetspolicy/"{policy_cur}>Integritetspolicy</a></span>
+      <span><a href="/integritetspolicy/"{policy_cur}>Integritetspolicy</a> · <a href="/bildkallor/"{credits_cur}>Bildkällor</a></span>
     </div>
   </div>
 </footer>
@@ -253,7 +254,7 @@ def layout(
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css?v=20261203-2">
 </head>
 <body>
   <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
@@ -311,7 +312,7 @@ def home() -> str:
     return f"""
 <section class="hero">
   <div class="hero-stack">
-    <div class="hero-media">{picture("hero", "Nyrenoverat badrum med dusch och toalett", lazy=False, priority=True, sizes="100vw")}</div>
+    <div class="hero-media">{picture("hero", "Värmepump installerad utomhus på en trall vid ett hus", width=1920, height=1280, lazy=False, priority=True, sizes="100vw")}</div>
     <div class="hero-overlay">
       <div class="inner hero-copy">
         <p class="kicker">Officiell Daikin-återförsäljare på Åland</p>

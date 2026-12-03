@@ -83,7 +83,9 @@ body {
   line-height: 1.7;
   color: var(--text);
   background: var(--bg);
-  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  /* Reserved space for the sticky CTA bar lives on the footer
+     so the navy background continues behind it (no white gap). */
+  padding-bottom: 0;
 }
 
 img {
@@ -676,6 +678,8 @@ textarea:focus-visible {
   width: 100%;
   background: var(--navy);
   color: var(--white);
+  /* Clearance for the sticky CTA bar, in the same navy as the footer. */
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 .footer-inner {
@@ -766,11 +770,17 @@ textarea:focus-visible {
 
 .float-bar-inner {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.65rem;
   justify-content: center;
   align-items: center;
   width: 100%;
+}
+
+.float-bar .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 16rem;
 }
 
 .btn-outline {
@@ -858,4 +868,11 @@ textarea:focus-visible {
 
 .mt-125 {
   margin-top: 1.25rem;
+}
+
+
+@media (max-width: 40rem) {
+  .site-nav .btn {
+    display: none;
+  }
 }
