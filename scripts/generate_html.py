@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "public"
 SITE = "https://www.repvvs.ax"
-CSS_V = "20261203-9"
+CSS_V = "20261203-10"
 SITEMAP_LASTMOD = "2026-12-03"
 
 NAV = [
@@ -418,22 +418,30 @@ def home() -> str:
         f'<div class="card card-tight"><div class="trust-bar"></div><p class="h3">{label}</p><p class="prose prose-sm">{detail}</p></div>'
         for label, detail in trust
     )
+    # Order chosen for a professional first impression: finished bathrooms
+    # and installations first, grouped by theme; construction-stage shots last.
+    # Source files are galleri-nya/01.jpg … 10.jpg (Kaspars' own work).
     gallery = [
-        ("daikin-utomhus", "Daikin-värmepump installerad utomhus vid en villa", True),
-        ("varmepump", "Närbild av en Daikin-värmepump i vintermiljö", False),
-        ("daikin-inomhus", "Inomhusdel av luftvärmepump i ett sovrum", False),
-        ("tece3", "Modernt badrum med vägghängd wc och spolknapp", False),
-        ("tece1", "Dusch med golvränna i grå klinker", False),
-        ("badrum", "Tvättställ med väggmonterad blandare", False),
-        ("installation", "Badrum med inbyggd wc-modul och spolknapp", False),
-        ("tece2", "Spolknapp i ett ljust badrum", False),
-        ("tvattstuga", "Tvättstuga med värmesystem och vitvaror", False),
+        # wide tiles on desktop (first and third rows)
+        ("galleri-04", "Badrum med vägghängd toalett, tvättställ och belyst spegelskåp", True, 1200, 1600, True),
+        ("galleri-02", "Daikin luftvärmepump utedel monterad på träfasad vid en stuga vid havet", True, 1200, 1600, True),
+        ("galleri-01", "Daikin inomhusdel (värmepump) med kopparrör i teknikrum", False, 923, 2048, True),
+        ("galleri-05", "Badrum med rund belyst spegel, tvättställ och duschvägg", False, 900, 2000, True),
+        ("galleri-07", "Teknikrum med expansionskärl, kopparrör och isolerade rör", False, 923, 2048, True),
+        ("galleri-06", "Daikin utedel (större värmepump) vid fastighet", True, 923, 2048, True),
+        ("galleri-03", "Daikin utedel på balkong eller altan", True, 1200, 540, True),
+        ("galleri-09", "Golvvärmeslingor i stort utrymme", False, 640, 288, False),
+        ("galleri-08", "Ventilationskanaler i takstol", False, 480, 640, False),
+        ("galleri-10", "Platta på mark med golvvärmerör före gjutning", False, 640, 480, False),
     ]
     photos = []
-    for stem, alt, featured in gallery:
-        klass = "photo photo-featured" if featured else "photo"
-        sizes = "100vw" if featured else "(min-width: 72rem) 360px, (min-width: 40rem) 50vw, 100vw"
-        photos.append(f'<div class="{klass}">{picture(stem, alt, sizes=sizes)}</div>')
+    for stem, alt, wide, width, height, has_640 in gallery:
+        klass = "gallery-item gallery-item-wide" if wide else "gallery-item"
+        klass += f" {stem}"
+        sizes = "(min-width: 60rem) 34rem, 50vw" if wide else "(min-width: 60rem) 22rem, 50vw"
+        photos.append(
+            f'<div class="{klass}">{picture(stem, alt, width=width, height=height, has_640=has_640, sizes=sizes)}</div>'
+        )
 
     return f"""
 <section class="hero">
@@ -478,8 +486,8 @@ def home() -> str:
   <div class="inner">
     <p class="kicker kicker-blue">Galleri</p>
     <h2>Miljöer och installationer</h2>
-    <p class="prose mb-175 max-38">Bilder från den befintliga sajten — badrum, våtutrymmen och installationer.</p>
-    <div class="photo-grid">{"".join(photos)}</div>
+    <p class="prose mb-175 max-38">Ett urval av våra arbeten — värmepumpar, badrum, teknikrum, ventilation och golvvärme.</p>
+    <div class="gallery-grid">{"".join(photos)}</div>
   </div>
 </section>
 

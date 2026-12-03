@@ -562,7 +562,7 @@ h3,
   max-width: 44rem;
 }
 
-/* Gallery */
+/* Gallery (Daikin page and other two-up photo rows) */
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -590,6 +590,61 @@ h3,
 .photo-featured {
   grid-column: 1 / -1;
 }
+
+/* Homepage gallery: uniform 4:3 tiles. 2 columns on small screens
+   (5 even rows). From 60rem, a 6-column grid so pairs can span half
+   the row and trios a third — 10 images, no orphan tile. */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.gallery-item {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  aspect-ratio: 4 / 3;
+  background: var(--bg-subtle);
+}
+
+.gallery-item picture,
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 60rem) {
+  .gallery-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .gallery-item {
+    grid-column: span 2;
+  }
+
+  .gallery-item-wide {
+    grid-column: span 3;
+  }
+}
+
+/* object-position tuned so the subject stays in a 4:3 cover crop */
+.gallery-item.galleri-01 img { object-position: 50% 20%; }
+.gallery-item.galleri-02 img { object-position: 50% 40%; }
+.gallery-item.galleri-03 img { object-position: 58% 50%; }
+.gallery-item.galleri-04 img { object-position: 58% 45%; }
+.gallery-item.galleri-05 img { object-position: 50% 42%; }
+.gallery-item.galleri-06 img { object-position: 50% 45%; }
+.gallery-item.galleri-07 img { object-position: 60% 28%; }
+.gallery-item.galleri-08 img { object-position: 50% 50%; }
+.gallery-item.galleri-09 img { object-position: 50% 55%; }
+.gallery-item.galleri-10 img { object-position: 50% 50%; }
 
 /* CTA band */
 .cta-band {
