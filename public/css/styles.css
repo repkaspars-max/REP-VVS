@@ -1,7 +1,21 @@
-/* REP VVS — static site. Colours from the approved draft.
-   Primary buttons/links use a slightly darkened Daikin blue (#0073AD)
-   so white text and body links meet WCAG AA contrast. Decorative
-   accents keep the brand blue #0097E0. */
+/* REP VVS — static site.
+   Brand colours taken from https://www.daikin.fi (clientlibs-webpack-global
+   and clientlibs-webpack-internet / common CSS, 2026-12-03):
+     --color--daikin-blue-primary: #0097e0
+     --color--daikin-blue-primary-hover / --color--link-hover: #0086c7
+     --color--daikin-lightblue: #54c3f1
+     --color--daikin-blue: #4798c5
+     .background--daikin-blue-primary { background-color: #0097e0; color: #fff }
+     .has-button--blue .cta-button { background-color: #0097e0; color: #fff }
+   Official logo wordmark on daikin.fi (daikin-logo.svg) is #00a0e4; the
+   nav link "Kuluttajille" is #8e8e8e by default and #0097e0 when active.
+   White on #0097e0 is 3.23:1 (fails WCAG AA for small/normal text, passes
+   large-text 3:1). Buttons use #0097e0 with large (bold ≥19px) type so
+   white text meets large-text AA; hover uses official #0086c7 (4.01:1,
+   also passes large-text AA). Body links and other small text use
+   #007db9 (same hue, 4.53:1 on white) because official #0097e0 and
+   #0086c7 fail AA as small text. Footer stays Astronaut Blue #004f73
+   for contrast. No Daikin logo or trademark styling is used. */
 
 @font-face {
   font-family: "Source Sans 3";
@@ -23,8 +37,12 @@
 
 :root {
   --blue: #0097e0;
-  --blue-btn: #0073ad;
-  --blue-btn-hover: #006693;
+  --blue-hover: #0086c7;
+  --blue-btn: #0097e0;
+  --blue-btn-hover: #0086c7;
+  --link: #007db9;
+  --link-hover: #006693;
+  --kicker-on-blue: #0f2c37;
   --light-blue: #54c3f1;
   --light-blue-on-navy: #5ec8f3;
   --navy: #004f73;
@@ -45,9 +63,9 @@
   --header-shadow: 0 1px 0 rgba(0, 79, 115, 0.06), 0 8px 24px rgba(0, 79, 115, 0.05);
   --hero-overlay: linear-gradient(
     105deg,
-    rgba(0, 79, 115, 0.94) 0%,
-    rgba(0, 79, 115, 0.78) 42%,
-    rgba(0, 133, 197, 0.42) 100%
+    #0097e0 0%,
+    rgba(0, 151, 224, 0.94) 48%,
+    rgba(0, 151, 224, 0.45) 100%
   );
   --focus: 0 0 0 3px var(--white), 0 0 0 6px var(--blue-btn);
 }
@@ -92,11 +110,11 @@ img {
 }
 
 a {
-  color: var(--blue-btn);
+  color: var(--link);
 }
 
 a:hover {
-  color: var(--blue-btn-hover);
+  color: var(--link-hover);
 }
 
 :focus {
@@ -115,7 +133,8 @@ a:hover {
   z-index: 2000;
   background: var(--blue-btn);
   color: var(--white);
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 1.1875rem;
   text-decoration: none;
   padding: 0.7rem 1.2rem;
   border-radius: 12px;
@@ -209,8 +228,8 @@ a:hover {
 /* Buttons */
 .btn {
   font-family: var(--font);
-  font-weight: 600;
-  font-size: 1rem;
+  font-weight: 700;
+  font-size: 1.1875rem;
   letter-spacing: 0.01em;
   line-height: 1.2;
   border: none;
@@ -262,7 +281,8 @@ a:hover {
 
 .btn-sm {
   padding: 0.65rem 1.15rem;
-  font-size: 0.92rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
 }
 
 /* Typography */
@@ -276,7 +296,7 @@ a:hover {
 }
 
 .kicker-blue {
-  color: var(--blue-btn);
+  color: var(--link);
 }
 
 h1,
@@ -409,9 +429,20 @@ h3,
 /* Hero */
 .hero {
   width: 100%;
-  background: var(--navy);
+  background: var(--blue);
   color: var(--white);
   isolation: isolate;
+}
+
+.hero .kicker,
+.cta-band .kicker {
+  color: var(--kicker-on-blue);
+}
+
+.hero .lead,
+.cta-band .lead {
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .hero-stack {
@@ -494,7 +525,7 @@ h3,
 }
 
 .page-hero-plain .hero-overlay {
-  background: var(--navy);
+  background: var(--blue);
   min-height: 0;
 }
 
@@ -556,7 +587,7 @@ h3,
 /* CTA band */
 .cta-band {
   width: 100%;
-  background: linear-gradient(120deg, var(--navy) 0%, var(--lochmara) 100%);
+  background: var(--blue);
   color: var(--white);
 }
 
@@ -868,7 +899,7 @@ textarea:focus-visible {
 }
 
 .breadcrumbs a {
-  color: var(--blue-btn);
+  color: var(--link);
   text-decoration: none;
 }
 
