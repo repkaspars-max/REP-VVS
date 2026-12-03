@@ -27,11 +27,6 @@ Sajten använder inte kakor, inte spårning och inte typsnitt från CDN. Source 
 
 ## Bildkällor
 
-Hero-bilden på startsidan är en beskuren version av fotografiet
-[A modern heat pump unit is installed outside a house, set on a wooden platform](https://commons.wikimedia.org/wiki/File:A_modern_heat_pump_unit_is_installed_outside_a_house,_set_on_a_wooden_platform.jpg)
-av [Shixart1985](https://commons.wikimedia.org/wiki/User:Shixart1985), Wikimedia Commons.
-Licens: [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
-
-Övriga fotografier kommer från REP VVS eget material.
+Fotografierna på webbplatsen, inklusive bakgrundsbilden på startsidan, kommer från REP VVS eget material.
 
 Samma information finns på https://repvvs.ax/bildkallor/.

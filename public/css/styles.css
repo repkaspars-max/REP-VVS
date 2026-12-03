@@ -476,6 +476,13 @@ h3,
   object-fit: cover;
 }
 
+/* Homepage hero only: keep the indoor unit and copper pipes in the
+   portrait crop (mobile) and pin the unit to the bottom on wide,
+   short hero frames so the panel and QR are not clipped. */
+.hero:not(.page-hero) .hero-media img {
+  object-position: 54% 100%;
+}
+
 .hero-overlay {
   position: relative;
   z-index: 1;
