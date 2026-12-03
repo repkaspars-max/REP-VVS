@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "public"
 SITE = "https://www.repvvs.ax"
-CSS_V = "20261203-4"
+CSS_V = "20261203-5"
 SITEMAP_LASTMOD = "2026-12-03"
 
 NAV = [
@@ -114,12 +114,12 @@ def header(current: str) -> str:
     for key, href, label in NAV:
         cur = ' aria-current="page"' if key == current else ""
         links.append(f'<a href="{href}"{cur}>{label}</a>')
-    links.append('<a class="btn btn-primary btn-sm" href="tel:+35818525060">Ring oss</a>')
     logo_current = ' aria-current="page"' if current == "hem" else ""
     return f"""<header class="site-header">
   <div class="inner header-inner">
     <div class="header-row">
       <a class="logo" href="/"{logo_current} aria-label="REP VVS">{logo()}</a>
+      <a class="btn btn-primary btn-sm header-call" href="tel:+35818525060">Ring oss</a>
       <nav class="site-nav" aria-label="Huvudmeny">
         {"".join(links)}
       </nav>
@@ -166,13 +166,7 @@ def footer(current: str) -> str:
       <span><a href="/integritetspolicy/"{policy_cur}>Integritetspolicy</a> · <a href="/bildkallor/"{credits_cur}>Bildkällor</a></span>
     </div>
   </div>
-</footer>
-<div class="float-bar">
-  <div class="float-bar-inner">
-    <a class="btn btn-primary btn-bar" href="tel:+35818525060">Ring oss</a>
-    <a class="btn btn-outline btn-bar" href="/kontakt/#offert">Begär offert</a>
-  </div>
-</div>"""
+</footer>"""
 
 
 def page_hero(eyebrow: str, title: str, intro: str, img: tuple[str, str] | None) -> str:

@@ -89,9 +89,6 @@ body {
   line-height: 1.7;
   color: var(--text);
   background: var(--bg);
-  /* Reserved space for the sticky CTA bar lives on the footer
-     so the navy background continues behind it (no white gap). */
-  padding-bottom: 0;
 }
 
 img {
@@ -159,9 +156,17 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem 1.4rem;
   width: 100%;
+}
+
+.header-call {
+  order: 3;
+}
+
+.site-nav {
+  order: 2;
+  margin-left: auto;
 }
 
 .logo {
@@ -259,12 +264,6 @@ a:hover {
 .btn-sm {
   padding: 0.65rem 1.15rem;
   font-size: 0.92rem;
-}
-
-.btn-bar {
-  font-size: 0.95rem;
-  padding: 0.7rem 1.2rem;
-  border-radius: 12px;
 }
 
 /* Typography */
@@ -679,8 +678,6 @@ textarea:focus-visible {
   width: 100%;
   background: var(--navy);
   color: var(--white);
-  /* Clearance for the sticky CTA bar, in the same navy as the footer. */
-  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 .footer-inner {
@@ -757,46 +754,6 @@ textarea:focus-visible {
   text-underline-offset: 0.15em;
 }
 
-/* Floating CTA */
-.float-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 50;
-  background: var(--bg-elevated);
-  box-shadow: 0 -8px 24px rgba(0, 79, 115, 0.08);
-  padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
-}
-
-.float-bar-inner {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 0.65rem;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-}
-
-.float-bar .btn {
-  flex: 1 1 0;
-  min-width: 0;
-  max-width: 16rem;
-}
-
-.btn-outline {
-  background: var(--white);
-  color: var(--orange-text);
-  border: 1px solid var(--orange-hover);
-  padding: 0.68rem 1.2rem;
-  font-size: 0.95rem;
-}
-
-.btn-outline:hover {
-  background: #FDF6F0;
-  color: var(--orange-text);
-}
-
 /* Policy / 404 */
 .policy h2 {
   margin-top: 2rem;
@@ -824,12 +781,8 @@ textarea:focus-visible {
 .stack-125 > * + * { margin-top: 1.25rem; }
 
 @media print {
-  .float-bar,
   .skip-link {
     display: none;
-  }
-  body {
-    padding-bottom: 0;
   }
 }
 
@@ -873,8 +826,22 @@ textarea:focus-visible {
 
 
 @media (max-width: 40rem) {
-  .site-nav .btn {
-    display: none;
+  .logo {
+    max-width: 8.75rem;
+    flex: 0 1 8.75rem;
+  }
+
+  .header-call {
+    order: 2;
+    margin-left: auto;
+    flex: 0 0 auto;
+  }
+
+  .site-nav {
+    order: 3;
+    flex: 1 0 100%;
+    margin-left: 0;
+    gap: 0.2rem 0.85rem;
   }
 }
 
