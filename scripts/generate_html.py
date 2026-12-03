@@ -388,6 +388,8 @@ def layout(
   </main>
   {footer(current)}
   <script src="/js/main.js" defer></script>
+  <script data-goatcounter="https://repvvs.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 """
