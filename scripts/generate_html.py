@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "public"
 SITE = "https://www.repvvs.ax"
-CSS_V = "20261203-8"
+CSS_V = "20261203-9"
 SITEMAP_LASTMOD = "2026-12-03"
 
 NAV = [
@@ -24,7 +24,11 @@ ICONS = {
     "entreprenad": """<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>""",
     "varme": """<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>""",
     "ventilation": """<path d="M3 8c4-4 6 4 10 0s6 4 8 0"/><path d="M3 16c4-4 6 4 10 0s6 4 8 0"/>""",
+    "pin": """<path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.2"/>""",
+    "badge": """<path d="M12 3 19 6.5v5.3c0 4.3-2.9 7.9-7 9.2-4.1-1.3-7-4.9-7-9.2V6.5L12 3z"/><path d="m8.8 12 2.1 2.1 4.3-4.4"/>""",
+    "drop": """<path d="M12 3s6 6.2 6 10.2A6 6 0 0 1 6 13.2C6 9.2 12 3 12 3z"/>""",
 }
+
 
 SERVICES = [
     (
@@ -408,14 +412,32 @@ def service_cards(as_links: bool) -> str:
 
 
 def home() -> str:
-    trust = [
-        ("Auktoriserat VVS-företag", "Med lång erfarenhet av branschen"),
-        ("På Åland", "Jomala och Mariehamn"),
-        ("Officiell Daikin-återförsäljare på Åland", "Återförsäljare och montör"),
+    reasons = [
+        (
+            "pin",
+            "På plats på Åland",
+            "Vi finns i Jomala och hjälper dig i Mariehamn, Jomala och på övriga Åland.",
+        ),
+        (
+            "badge",
+            "Auktoriserat VVS-företag",
+            "Med lång erfarenhet av branschen. Vi arbetar med hushåll, fastighetsbolag och småindustri.",
+        ),
+        (
+            "drop",
+            "Officiell Daikin-återförsäljare",
+            "Officiell återförsäljare på Åland och auktoriserad montör av produkter från Daikin — för värme, kyla, varmvatten och inomhusluft.",
+        ),
+        (
+            "installation",
+            "Installation, service och underhåll",
+            "Vi tar nyinstallationer, service och underhåll — bland annat värmepumpar, badrum och ventilation. Vi välkomnar både små och stora projekt. Kontakta oss gärna redan i planeringsstadiet.",
+        ),
     ]
-    trust_html = "".join(
-        f'<div class="card card-tight"><div class="trust-bar"></div><p class="h3">{label}</p><p class="prose prose-sm">{detail}</p></div>'
-        for label, detail in trust
+    reasons_html = "".join(
+        f'<div class="card why-card"><div class="icon-wrap">{icon(key)}</div>'
+        f'<h3>{title}</h3><p class="prose">{text}</p></div>'
+        for key, title, text in reasons
     )
     gallery = [
         ("daikin-utomhus", "Daikin-värmepump installerad utomhus vid en villa", True),
@@ -441,8 +463,8 @@ def home() -> str:
     <div class="hero-overlay">
       <div class="inner hero-copy">
         <p class="kicker">Officiell Daikin-återförsäljare på Åland</p>
-        <h1>Din pålitliga VVS-montör på Åland</h1>
-        <p class="lead">Vi är din erfarna och mångsidiga VVS-montör på Åland vid nyinstallationer, service och underhåll. Kontakta oss när du behöver en rörmokare i Mariehamn, Jomala eller på övriga Åland, oavsett om du ska bygga nytt, förnya köket eller renovera badrummet.</p>
+        <h1>Auktoriserad VVS på Åland — för installation, service och underhåll</h1>
+        <p class="lead">Ett auktoriserat VVS-företag i Jomala och officiell Daikin-återförsäljare. Vi hjälper hushåll, fastighetsbolag och småindustri i Mariehamn, Jomala och på övriga Åland.</p>
         <div class="hero-actions">
           <a class="btn btn-inverted" href="tel:+35818525060">Ring oss</a>
           <a class="btn btn-ghost" href="/kontakt/#offert">Begär offert</a>
@@ -453,14 +475,15 @@ def home() -> str:
 </section>
 
 <div class="bg-base home-after-hero">
-  <div class="inner pull-up">
-    <div class="card-grid">{trust_html}</div>
-  </div>
-  <div class="inner intro">
-    <p class="kicker kicker-blue">Välkommen till REP VVS</p>
-    <h2>Erfaren VVS för hem, fastigheter och småindustri</h2>
-    <p class="lead">Vi är ett auktoriserat VVS-företag på Åland som erbjuder tjänster för hushåll, fastighetsbolag och småindustri inom värme, kyla, ventilation, vatten och avlopp.</p>
-    <p class="prose">Som VVS-montörer hjälper vi dig också med ventilationen och husets vatten- och värmesystem. Till exempel när du behöver få ner driftskostnaderna.</p>
+  <div class="inner why-section">
+    <p class="kicker kicker-blue">REP VVS</p>
+    <h2>Varför välja REP VVS</h2>
+    <ul class="trust-strip" aria-label="Kort om företaget">
+      <li>Auktoriserat VVS-företag</li>
+      <li>Officiell Daikin-återförsäljare</li>
+      <li>Jomala och Mariehamn</li>
+    </ul>
+    <div class="why-grid">{reasons_html}</div>
   </div>
 </div>
 
@@ -484,23 +507,10 @@ def home() -> str:
 
 <section class="section bg-subtle">
   <div class="inner">
-    <p class="kicker kicker-blue">Därför REP VVS</p>
-    <h2>Seriöst hantverk, moderna lösningar</h2>
-    <div class="card-grid">
-      <div class="card">
-        <h3>Auktoriserat VVS-företag</h3>
-        <p class="prose">Vi är ett auktoriserat VVS-företag på Åland, med lång erfarenhet av branschen.</p>
-      </div>
-      <div class="card">
-        <h3>Officiell Daikin-återförsäljare på Åland</h3>
-        <p class="prose">REP VVS är officiell Daikin-återförsäljare på Åland och auktoriserad montör av produkter från Daikin — för värme, kyla, varmvatten och inomhusluft.</p>
-        <p class="prose mt-7"><a href="/daikin/">Läs mer om Daikin-värmepumpar</a></p>
-      </div>
-      <div class="card">
-        <h3>Små och stora projekt</h3>
-        <p class="prose">Vi välkomnar allt inom VVS-entreprenad, både små och stora projekt — från service till nyinstallation och renovering.</p>
-      </div>
-    </div>
+    <p class="kicker kicker-blue">Daikin på Åland</p>
+    <h2>Officiell återförsäljare och auktoriserad montör</h2>
+    <p class="lead max-40">REP VVS är officiell Daikin-återförsäljare på Åland och auktoriserad montör av produkter från Daikin — för värme, kyla, varmvatten och inomhusluft.</p>
+    <p class="prose mt-11"><a href="/daikin/">Läs mer om Daikin-värmepumpar</a></p>
   </div>
 </section>
 
@@ -795,7 +805,7 @@ def main() -> None:
         ROOT / "index.html",
         layout(
             title="VVS-montör på Åland — Mariehamn och Jomala | REP VVS",
-            description="Auktoriserat VVS-företag i Jomala och Mariehamn. Installation, service och underhåll av värmepump och badrum på Åland. Officiell Daikin-återförsäljare.",
+            description="Auktoriserat VVS-företag i Jomala och officiell Daikin-återförsäljare på Åland. Installation, service och underhåll för hushåll, fastighetsbolag och småindustri i Mariehamn, Jomala och på övriga Åland.",
             canonical=f"{SITE}/",
             current="hem",
             body=home(),
