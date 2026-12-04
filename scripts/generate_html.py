@@ -803,8 +803,8 @@ def main() -> None:
     write(
         ROOT / "index.html",
         layout(
-            title="VVS-montör på Åland — Mariehamn och Jomala | REP VVS",
-            description="Auktoriserat VVS-företag i Jomala och Mariehamn. Installation, service och underhåll av värmepump och badrum på Åland. Officiell Daikin-återförsäljare.",
+            title="VVS-företag på Åland — rörmokare i Jomala och Mariehamn | REP VVS",
+            description="VVS-företag i Jomala och Mariehamn. Installation, service och underhåll av värmepumpar, kyla, badrum och rörarbete på Åland. Ring +358 18 525 060.",
             canonical=f"{SITE}/",
             current="hem",
             body=home(),
@@ -813,8 +813,8 @@ def main() -> None:
     write(
         ROOT / "tjanster" / "index.html",
         layout(
-            title="VVS-tjänster på Åland — badrum och värme | REP VVS",
-            description="VVS-tjänster på Åland: installation, service och underhåll, badrumsrenovering, värmepumpar, ventilation och nybyggnation. Begär offert från REP VVS i Jomala.",
+            title="Värmepump, kyla och badrum på Åland | VVS-tjänster — REP VVS",
+            description="Installation och service av värmepumpar, kyla, ventilation, badrum och rörarbete på Åland. REP VVS i Jomala — begär offert eller ring 018 525 060.",
             canonical=f"{SITE}/tjanster/",
             current="tjanster",
             crumbs=[("Hem", "/"), ("VVS-tjänster", "/tjanster/")],
