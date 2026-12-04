@@ -146,7 +146,7 @@ def footer(current: str) -> str:
       <div>
         <h3>Hitta hit</h3>
         <p class="prose">Godbyvägen 395, 22150 Jomala</p>
-        <p class="prose mt-35">Mån–fre 09.00–16.30 (Ring före)</p>
+        <p class="prose mt-35">Mån–fre 08.00–16.30 (Ring före)</p>
         <a class="footer-accent" href="https://goo.gl/maps/2fwezkHx8L3SXbyY8" rel="noopener noreferrer">Öppna karta</a>
       </div>
       <div>
@@ -268,7 +268,7 @@ def business_schema() -> dict:
                 "Thursday",
                 "Friday",
             ],
-            "opens": "09:00",
+            "opens": "08:00",
             "closes": "16:30",
         },
         "areaServed": [
@@ -284,7 +284,7 @@ def business_schema() -> dict:
         "description": (
             "Auktoriserat VVS-företag på Åland och officiell Daikin-återförsäljare. "
             "Installation, service och underhåll inom värme, kyla, ventilation, vatten och avlopp. "
-            "Öppettider mån–fre 09.00–16.30, ring före."
+            "Öppettider mån–fre 08.00–16.30, ring före."
         ),
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
@@ -641,7 +641,7 @@ def kontakt() -> str:
       <div class="card">
         <h3>Besöksadress</h3>
         <p class="prose">Godbyvägen 395, 22150 Jomala</p>
-        <p class="prose mt-35">Mån–fre 09.00–16.30 (Ring före)</p>
+        <p class="prose mt-35">Mån–fre 08.00–16.30 (Ring före)</p>
         <a class="map-link" href="https://goo.gl/maps/2fwezkHx8L3SXbyY8" rel="noopener noreferrer">Öppna karta</a>
       </div>
       <div class="card mt-125">
@@ -836,7 +836,7 @@ def main() -> None:
         ROOT / "kontakt" / "index.html",
         layout(
             title="Kontakta rörmokare i Jomala och på Åland | REP VVS",
-            description="Kontakta REP VVS i Jomala när du behöver en auktoriserad rörmokare på Åland. Godbyvägen 395, 22150 Jomala. Tel. +358 18 525 060. Mån–fre 09.00–16.30, ring före.",
+            description="Kontakta REP VVS i Jomala när du behöver en auktoriserad rörmokare på Åland. Godbyvägen 395, 22150 Jomala. Tel. +358 18 525 060. Mån–fre 08.00–16.30, ring före.",
             canonical=f"{SITE}/kontakt/",
             current="kontakt",
             crumbs=[("Hem", "/"), ("Kontakt", "/kontakt/")],
