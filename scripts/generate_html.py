@@ -135,6 +135,7 @@ def footer(current: str) -> str:
         cur = ' aria-current="page"' if key == current else ""
         links.append(f'<a href="{href}"{cur}>{label}</a>')
     policy_cur = ' aria-current="page"' if current == "integritet" else ""
+    credits_cur = ' aria-current="page"' if current == "bildkallor" else ""
     return f"""<footer class="site-footer">
   <div class="inner footer-inner">
     <div class="footer-grid">
@@ -162,7 +163,7 @@ def footer(current: str) -> str:
       </div>
     </div>
     <div class="footer-meta">
-      <span><a href="/integritetspolicy/"{policy_cur}>Integritetspolicy</a></span>
+      <span><a href="/integritetspolicy/"{policy_cur}>Integritetspolicy</a> · <a href="/bildkallor/"{credits_cur}>Bildkällor</a></span>
     </div>
   </div>
 </footer>"""
@@ -725,6 +726,25 @@ def integritet() -> str:
 """
 
 
+def bildkallor() -> str:
+    return f"""
+{page_hero(
+    "Webbplatsen",
+    "Bildkällor",
+    "Här redovisas varifrån bilderna på webbplatsen kommer.",
+    None,
+)}
+<section class="section bg-base policy">
+  <div class="inner">
+    <h2>Egna fotografier</h2>
+    <p class="prose">Följande fotografier är tagna av REP VVS och visar egna installationer och arbetsmiljöer: bakgrundsbilden på startsidan, bilderna i galleriet på startsidan, bilderna på sidorna Daikin och VVS-tjänster samt porträttet av Kaspars Repelis på kontaktsidan.</p>
+    <p class="prose">Delningsbilden som används när en sida delas, till exempel på Facebook, är ett utsnitt ur startsidans bakgrundsbild med REP VVS logotyp. Logotypen tillhör REP VVS.</p>
+    <h2>Bild med okänt ursprung</h2>
+    <p class="prose">Bakgrundsbilden på kontaktsidan (filnamn tece1) är oförändrad. Ursprunget är inte bekräftat, därför anges den inte som REP VVS eget material.</p>
+  </div>
+</section>
+"""
+
 def not_found() -> str:
     return f"""
 {page_hero(
@@ -770,6 +790,7 @@ def write_sitemap() -> None:
         ("/daikin/", "0.8", "monthly"),
         ("/kontakt/", "0.8", "monthly"),
         ("/integritetspolicy/", "0.3", "yearly"),
+        ("/bildkallor/", "0.3", "yearly"),
     ]
     urls = []
     for path, priority, freq in pages:
@@ -845,6 +866,17 @@ def main() -> None:
             current="integritet",
             crumbs=[("Hem", "/"), ("Integritetspolicy", "/integritetspolicy/")],
             body=integritet(),
+        ),
+    )
+    write(
+        ROOT / "bildkallor" / "index.html",
+        layout(
+            title="Bildkällor — REP VVS",
+            description="Varifrån bilderna på REP VVS webbplats kommer: egna fotografier och en bild vars ursprung inte är bekräftat.",
+            canonical=f"{SITE}/bildkallor/",
+            current="bildkallor",
+            crumbs=[("Hem", "/"), ("Bildkällor", "/bildkallor/")],
+            body=bildkallor(),
         ),
     )
     write(

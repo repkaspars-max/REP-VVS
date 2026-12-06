@@ -25,6 +25,8 @@ python3 -m http.server 8080 --directory public
 Sajten använder inte kakor, inte spårning och inte typsnitt från CDN. Source Sans 3 (SIL Open Font License) ligger i `public/fonts/`.
 
 
-## Foton
+## Bildkällor
 
-Startsida, galleri, Daikin- och tjänstesidor samt porträttet använder REP VVS egna fotografier. Det finns ingen offentlig bildkällesida.
+Bildkällor redovisas på sidan /bildkallor/. Egna installationer och porträtt är REP VVS fotografier; bakgrundsbilden på kontaktsidan (tece1) har inte bekräftat ursprung.
+
+Samma information finns på https://repvvs.ax/bildkallor/.
