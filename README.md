@@ -27,6 +27,6 @@ Sajten använder inte kakor, inte spårning och inte typsnitt från CDN. Source 
 
 ## Bildkällor
 
-Fotografierna på webbplatsen, inklusive bakgrundsbilden på startsidan, kommer från REP VVS eget material.
+Bildkällor redovisas på sidan /bildkallor/. Egna installationer och porträtt är REP VVS fotografier; bakgrundsbilden på kontaktsidan (tece1) har inte bekräftat ursprung.
 
 Samma information finns på https://repvvs.ax/bildkallor/.

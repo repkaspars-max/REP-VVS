@@ -7,8 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "public"
 SITE = "https://www.repvvs.ax"
-CSS_V = "20261203-11"
-SITEMAP_LASTMOD = "2026-12-03"
+CSS_V = "20261206-1"
+SITEMAP_LASTMOD = "2026-12-06"
 
 NAV = [
     ("hem", "/", "Hem"),
@@ -170,9 +170,18 @@ def footer(current: str) -> str:
 </footer>"""
 
 
-def page_hero(eyebrow: str, title: str, intro: str, img: tuple[str, str] | None) -> str:
+def page_hero(
+    eyebrow: str,
+    title: str,
+    intro: str,
+    img: tuple[str, str] | None,
+    *,
+    img_width: int = 1024,
+    img_height: int = 768,
+    img_has_640: bool = True,
+) -> str:
     if img:
-        media = f"""<div class="hero-media">{picture(img[0], img[1], lazy=False, sizes="100vw")}</div>
+        media = f"""<div class="hero-media">{picture(img[0], img[1], width=img_width, height=img_height, has_640=img_has_640, lazy=False, sizes="100vw")}</div>
     <div class="hero-overlay">"""
         klass = "hero page-hero"
     else:
@@ -535,7 +544,9 @@ def tjanster() -> str:
     "Våra tjänster",
     "VVS-tjänster på Åland",
     "REP VVS erbjuder VVS-arbeten på Åland med god service och hög kvalité tillsammans med våra utvalda leverantörer och samarbetspartners.",
-    ("badrum", "Tvättställ med väggmonterad blandare"),
+    ("galleri-04", "Badrum med vägghängd toalett, tvättställ och belyst spegelskåp"),
+    img_width=1200,
+    img_height=1600,
 )}
 <section class="section bg-base">
   <div class="inner">
@@ -569,23 +580,23 @@ def daikin() -> str:
     cards = [
         (
             "Luft/luft-värmepumpar",
-            "Luft/luft-värmepumpar värmer och kyler ditt rum till 80 % med energi som tas ur utomhusluften. Endast 20 % av effekten är elektricitet. Ett exceptionellt energieffektivt sätt att uppnå den perfekta temperaturen året runt.",
-            "Kyl och värm ditt hem med förnybar energi från luften runt ditt hus.",
+            "En luft/luft-värmepump tar värme ur utomhusluften och blåser ut den i rummet. Samma anläggning kan också kyla på sommaren. Merparten av värmen kommer från luften utanför huset, så elförbrukningen blir lägre än vid uppvärmning med enbart el.",
+            "Värme på vintern och kyla på sommaren, från luften utanför huset.",
         ),
         (
             "Luft/vatten-värmepumpar",
-            "Daikins luft/vatten-värmepumpar utvinner värme ur utomhusluften även när det är så kallt som −28 °C. Med en Daikin luft/vattenvärmepump får du ut 5 kW värme för varje kW el. Om du väljer ett system med solceller blir varmvattenproduktionen nästan gratis.",
-            "Energieffektiv uppvärmning, kylning och produktion av varmvatten.",
+            "En luft/vatten-värmepump tar också värme ur utomhusluften, men lämnar den till husets vattenburna system — radiatorer, golvvärme och varmvatten. En sådan anläggning ger flera kilowatt värme för varje kilowatt el och fungerar även när det är flera minusgrader ute. Med solceller kan kostnaden för varmvatten bli låg.",
+            "Ett system för värme, varmvatten och i många fall också kyla.",
         ),
         (
             "Bergvärme",
-            "Genom att installera en bergvärmepump kan du minska dina energikostnader avsevärt samtidigt som du gör miljön en tjänst. Bergvärmepumpar använder nämligen förnybara energikällor.",
-            "Bergvärmepumpar passar perfekt för nybyggnation eller när du vill byta värmesystem.",
+            "En bergvärmepump tar värme ur berget via ett borrhål och kopplas till husets värmesystem och varmvatten. Det kan sänka energikostnaden jämfört med att värma med enbart el, och passar både vid nybygge och när ett äldre system ska bytas.",
+            "Jämn värme från berget, året om.",
         ),
         (
             "Luftrening",
-            "Daikins luftrenare minimerar astma och allergiska symptom genom att avlägsna dammpartiklar och pollen från din inomhusluft, samt håller dig frisk genom att filtrera bort och oskadliggöra luftburna bakterier och virus.",
-            "Ren luft, för att det är viktigt.",
+            "Daikins luftrenare filtrerar luften i hemmet och tar bort damm, pollen och andra partiklar. Vi hjälper dig att välja en modell som passar rummet och installerar den hos dig på Åland.",
+            "Renare inomhusluft med en luftrenare från Daikin.",
         ),
     ]
     card_html = "".join(
@@ -597,7 +608,9 @@ def daikin() -> str:
     "Värme, kyla och inomhusluft",
     "Officiell Daikin-återförsäljare på Åland",
     "För dig som söker effektiva och energibesparande lösningar för värme, kyla, varmvatten och inomhusluft är REP VVS officiell Daikin-återförsäljare på Åland och auktoriserad montör av produkter från Daikin.",
-    ("daikin-utomhus", "Daikin-värmepump installerad utomhus vid en villa"),
+    ("galleri-03", "Daikin utedel på balkong eller altan, installerad av REP VVS"),
+    img_width=1200,
+    img_height=540,
 )}
 <section class="section bg-base">
   <div class="inner">
@@ -605,8 +618,8 @@ def daikin() -> str:
       <a class="btn btn-primary" href="/kontakt/#offert">Begär offert</a>
     </div>
     <div class="photo-grid mb-2">
-      <div class="photo">{picture("varmepump", "Närbild av en Daikin-värmepump i vintermiljö", sizes="(min-width: 72rem) 540px, 100vw")}</div>
-      <div class="photo">{picture("daikin-inomhus", "Inomhusdel av luftvärmepump i ett sovrum", sizes="(min-width: 72rem) 540px, 100vw")}</div>
+      <div class="photo">{picture("galleri-02", "Daikin luftvärmepump utedel monterad på träfasad vid en stuga vid havet", width=1200, height=1600, sizes="(min-width: 72rem) 540px, 100vw")}</div>
+      <div class="photo">{picture("hero", "Daikin värmepump med kopparrörsinstallation utförd av REP VVS", width=1920, height=865, sizes="(min-width: 72rem) 540px, 100vw")}</div>
     </div>
     <div class="card-grid">{card_html}</div>
     <p class="prose max-46 mt-2">Vi utför också övriga <a href="/tjanster/">VVS-tjänster på Åland</a>, från badrumsrenovering till ventilation. Kontakta oss i Jomala för rådgivning och offert.</p>
@@ -719,13 +732,16 @@ def bildkallor() -> str:
 {page_hero(
     "Webbplatsen",
     "Bildkällor",
-    "Fotografierna på webbplatsen kommer från REP VVS eget material.",
+    "Här redovisas varifrån bilderna på webbplatsen kommer.",
     None,
 )}
 <section class="section bg-base policy">
   <div class="inner">
-    <h2>Fotografier</h2>
-    <p class="prose">Fotografierna på webbplatsen — inklusive bakgrundsbilden på startsidan, galleri, undersidor och porträtt — kommer från REP VVS eget material.</p>
+    <h2>Egna fotografier</h2>
+    <p class="prose">Följande fotografier är tagna av REP VVS och visar egna installationer och arbetsmiljöer: bakgrundsbilden på startsidan, bilderna i galleriet på startsidan, bilderna på sidorna Daikin och VVS-tjänster samt porträttet av Kaspars Repelis på kontaktsidan.</p>
+    <p class="prose">Delningsbilden som används när en sida delas, till exempel på Facebook, är ett utsnitt ur startsidans bakgrundsbild med REP VVS logotyp. Logotypen tillhör REP VVS.</p>
+    <h2>Bild med okänt ursprung</h2>
+    <p class="prose">Bakgrundsbilden på kontaktsidan (filnamn tece1) är oförändrad. Ursprunget är inte bekräftat, därför anges den inte som REP VVS eget material.</p>
   </div>
 </section>
 """
@@ -858,7 +874,7 @@ def main() -> None:
         ROOT / "bildkallor" / "index.html",
         layout(
             title="Bildkällor — REP VVS",
-            description="Fotografierna på webbplatsen kommer från REP VVS eget material.",
+            description="Varifrån bilderna på REP VVS webbplats kommer: egna fotografier och en bild vars ursprung inte är bekräftat.",
             canonical=f"{SITE}/bildkallor/",
             current="bildkallor",
             crumbs=[("Hem", "/"), ("Bildkällor", "/bildkallor/")],
